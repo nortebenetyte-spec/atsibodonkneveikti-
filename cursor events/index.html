@@ -1,0 +1,1213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>NEXUS 2026 — The Future of Technology Conference</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    /* ─── Reset & Base ─────────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #08090d;
+      --surface:   #111218;
+      --border:    rgba(255,255,255,0.08);
+      --text:      #f0f0f5;
+      --muted:     #8b8fa8;
+      --purple:    #8b5cf6;
+      --pink:      #ec4899;
+      --cyan:      #22d3ee;
+      --gradient:  linear-gradient(135deg, #8b5cf6 0%, #ec4899 100%);
+      --glow:      0 0 60px rgba(139,92,246,0.25);
+      --radius:    16px;
+      --radius-sm: 8px;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* ─── Typography ────────────────────────────────────────────── */
+    h1, h2, h3, h4 { font-family: 'Space Grotesk', sans-serif; line-height: 1.15; }
+
+    .gradient-text {
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+
+    /* ─── Utilities ─────────────────────────────────────────────── */
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 14px 28px;
+      border-radius: 50px;
+      font-weight: 600;
+      font-size: 15px;
+      cursor: pointer;
+      transition: all 0.25s ease;
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-primary {
+      background: var(--gradient);
+      color: #fff;
+      box-shadow: 0 4px 24px rgba(139,92,246,0.35);
+    }
+    .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 8px 32px rgba(139,92,246,0.5); }
+
+    .btn-outline {
+      background: transparent;
+      color: var(--text);
+      border: 1.5px solid var(--border);
+      backdrop-filter: blur(10px);
+    }
+    .btn-outline:hover { border-color: var(--purple); color: var(--purple); }
+
+    .tag {
+      display: inline-block;
+      padding: 4px 14px;
+      border-radius: 50px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      background: rgba(139,92,246,0.12);
+      border: 1px solid rgba(139,92,246,0.3);
+      color: #a78bfa;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 64px;
+    }
+    .section-header .tag { margin-bottom: 16px; }
+    .section-header h2 { font-size: clamp(32px, 5vw, 52px); margin-bottom: 16px; }
+    .section-header p { font-size: 17px; color: var(--muted); max-width: 560px; margin: 0 auto; }
+
+    /* ─── Nav ───────────────────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 100;
+      padding: 20px 0;
+      transition: all 0.3s ease;
+    }
+    nav.scrolled {
+      background: rgba(8,9,13,0.85);
+      backdrop-filter: blur(20px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 0;
+    }
+    .nav-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .nav-logo {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 22px;
+      font-weight: 700;
+      text-decoration: none;
+      color: var(--text);
+    }
+    .nav-logo span { background: var(--gradient); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 32px;
+      list-style: none;
+    }
+    .nav-links a {
+      text-decoration: none;
+      color: var(--muted);
+      font-size: 14px;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    .nav-links a:hover { color: var(--text); }
+    .nav-cta { display: flex; align-items: center; gap: 12px; }
+
+    @media (max-width: 768px) {
+      .nav-links { display: none; }
+    }
+
+    /* ─── Hero ──────────────────────────────────────────────────── */
+    #hero {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      padding: 120px 0 80px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-bg {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+    }
+    .hero-orb {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(100px);
+      opacity: 0.25;
+    }
+    .orb-1 { width: 700px; height: 700px; background: var(--purple); top: -200px; right: -150px; }
+    .orb-2 { width: 500px; height: 500px; background: var(--pink); bottom: -100px; left: -100px; }
+    .orb-3 { width: 300px; height: 300px; background: var(--cyan); top: 40%; left: 40%; opacity: 0.12; }
+
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image: linear-gradient(rgba(255,255,255,0.02) 1px, transparent 1px),
+                        linear-gradient(90deg, rgba(255,255,255,0.02) 1px, transparent 1px);
+      background-size: 60px 60px;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      text-align: center;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(139,92,246,0.1);
+      border: 1px solid rgba(139,92,246,0.25);
+      border-radius: 50px;
+      padding: 8px 18px;
+      font-size: 13px;
+      color: #a78bfa;
+      font-weight: 500;
+      margin-bottom: 32px;
+    }
+    .hero-badge .dot {
+      width: 6px; height: 6px;
+      border-radius: 50%;
+      background: var(--purple);
+      animation: pulse 2s infinite;
+    }
+    @keyframes pulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.5; transform: scale(1.4); }
+    }
+
+    .hero-title {
+      font-size: clamp(48px, 8vw, 96px);
+      font-weight: 800;
+      letter-spacing: -0.03em;
+      margin-bottom: 24px;
+    }
+
+    .hero-subtitle {
+      font-size: clamp(17px, 2.5vw, 21px);
+      color: var(--muted);
+      margin-bottom: 16px;
+      max-width: 620px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .hero-meta {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+      margin-bottom: 40px;
+      font-size: 15px;
+      color: var(--muted);
+    }
+    .hero-meta span { display: flex; align-items: center; gap: 8px; }
+    .hero-meta svg { color: var(--purple); }
+
+    .hero-actions {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+      margin-bottom: 64px;
+    }
+
+    /* ─── Countdown ─────────────────────────────────────────────── */
+    .countdown {
+      display: flex;
+      justify-content: center;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .countdown-item {
+      background: rgba(255,255,255,0.04);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 20px 28px;
+      text-align: center;
+      min-width: 100px;
+      backdrop-filter: blur(10px);
+    }
+    .countdown-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 44px;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      line-height: 1;
+      display: block;
+    }
+    .countdown-label {
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--muted);
+      margin-top: 6px;
+    }
+
+    /* ─── Stats ─────────────────────────────────────────────────── */
+    #stats { padding: 80px 0; border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 40px;
+      text-align: center;
+    }
+    @media (max-width: 768px) { .stats-grid { grid-template-columns: repeat(2, 1fr); } }
+    .stat-num {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      background: var(--gradient);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+    }
+    .stat-label { font-size: 14px; color: var(--muted); margin-top: 4px; font-weight: 500; }
+
+    /* ─── Speakers ──────────────────────────────────────────────── */
+    #speakers { padding: 100px 0; }
+    .speakers-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 1024px) { .speakers-grid { grid-template-columns: repeat(3, 1fr); } }
+    @media (max-width: 640px) { .speakers-grid { grid-template-columns: repeat(2, 1fr); } }
+
+    .speaker-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      text-align: center;
+      transition: all 0.3s ease;
+      cursor: pointer;
+    }
+    .speaker-card:hover {
+      border-color: rgba(139,92,246,0.4);
+      transform: translateY(-4px);
+      box-shadow: var(--glow);
+    }
+
+    .speaker-avatar {
+      width: 80px;
+      height: 80px;
+      border-radius: 50%;
+      margin: 0 auto 16px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 32px;
+      font-weight: 700;
+      font-family: 'Space Grotesk', sans-serif;
+      color: #fff;
+      position: relative;
+    }
+    .speaker-avatar::after {
+      content: '';
+      position: absolute;
+      inset: -2px;
+      border-radius: 50%;
+      background: var(--gradient);
+      z-index: -1;
+    }
+
+    .speaker-name { font-size: 17px; font-weight: 600; margin-bottom: 4px; }
+    .speaker-role { font-size: 13px; color: var(--muted); margin-bottom: 8px; }
+    .speaker-company { font-size: 12px; color: var(--purple); font-weight: 600; }
+
+    /* ─── Agenda ────────────────────────────────────────────────── */
+    #agenda { padding: 100px 0; background: var(--surface); }
+
+    .agenda-tabs {
+      display: flex;
+      gap: 8px;
+      justify-content: center;
+      margin-bottom: 48px;
+      flex-wrap: wrap;
+    }
+    .agenda-tab {
+      padding: 10px 24px;
+      border-radius: 50px;
+      font-size: 14px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: all 0.2s;
+      border: 1.5px solid var(--border);
+      background: transparent;
+      color: var(--muted);
+    }
+    .agenda-tab.active {
+      background: var(--gradient);
+      border-color: transparent;
+      color: #fff;
+    }
+
+    .agenda-day { display: none; }
+    .agenda-day.active { display: block; }
+
+    .agenda-item {
+      display: grid;
+      grid-template-columns: 100px 1fr;
+      gap: 24px;
+      align-items: start;
+      padding: 24px 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .agenda-item:last-child { border-bottom: none; }
+    .agenda-time {
+      font-size: 13px;
+      color: var(--muted);
+      font-weight: 500;
+      padding-top: 4px;
+    }
+    .agenda-session { }
+    .agenda-session-tag {
+      display: inline-block;
+      padding: 3px 10px;
+      border-radius: 4px;
+      font-size: 11px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      margin-bottom: 8px;
+    }
+    .tag-keynote { background: rgba(139,92,246,0.15); color: #a78bfa; }
+    .tag-workshop { background: rgba(34,211,238,0.12); color: #22d3ee; }
+    .tag-panel { background: rgba(236,72,153,0.12); color: #f472b6; }
+    .tag-break { background: rgba(255,255,255,0.06); color: var(--muted); }
+    .agenda-session-title { font-size: 17px; font-weight: 600; margin-bottom: 6px; }
+    .agenda-session-speaker { font-size: 14px; color: var(--muted); }
+
+    /* ─── Tickets ───────────────────────────────────────────────── */
+    #tickets { padding: 100px 0; }
+    .tickets-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) { .tickets-grid { grid-template-columns: 1fr; max-width: 440px; margin: 0 auto; } }
+
+    .ticket-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 36px;
+      transition: all 0.3s ease;
+      position: relative;
+      overflow: hidden;
+    }
+    .ticket-card.featured {
+      border-color: var(--purple);
+      box-shadow: 0 0 40px rgba(139,92,246,0.2);
+    }
+    .ticket-card.featured::before {
+      content: 'Most Popular';
+      position: absolute;
+      top: 20px; right: -30px;
+      background: var(--gradient);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      padding: 6px 50px;
+      transform: rotate(45deg);
+    }
+
+    .ticket-name { font-size: 13px; font-weight: 600; color: var(--muted); text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 12px; }
+    .ticket-price {
+      font-family: 'Space Grotesk', sans-serif;
+      font-size: 52px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      line-height: 1;
+    }
+    .ticket-price sup { font-size: 24px; vertical-align: top; margin-top: 10px; }
+    .ticket-period { font-size: 14px; color: var(--muted); margin-bottom: 28px; }
+    .ticket-features { list-style: none; margin-bottom: 32px; }
+    .ticket-features li {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 14px;
+      padding: 8px 0;
+      color: var(--muted);
+      border-bottom: 1px solid var(--border);
+    }
+    .ticket-features li:last-child { border-bottom: none; }
+    .ticket-features li.included { color: var(--text); }
+    .ticket-features .check { color: #4ade80; font-size: 16px; }
+    .ticket-features .cross { color: #6b7280; font-size: 16px; }
+
+    /* ─── Venue ─────────────────────────────────────────────────── */
+    #venue { padding: 100px 0; background: var(--surface); }
+    .venue-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+    @media (max-width: 768px) { .venue-grid { grid-template-columns: 1fr; } }
+
+    .venue-map {
+      border-radius: var(--radius);
+      overflow: hidden;
+      border: 1px solid var(--border);
+      aspect-ratio: 4/3;
+      background: #1a1b23;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      position: relative;
+    }
+    .map-placeholder {
+      position: relative;
+      width: 100%;
+      height: 100%;
+      background: linear-gradient(135deg, #1a1b23 0%, #0e0f14 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+    }
+    .map-pin {
+      width: 48px;
+      height: 48px;
+      background: var(--gradient);
+      border-radius: 50% 50% 50% 0;
+      transform: rotate(-45deg);
+      box-shadow: 0 4px 20px rgba(139,92,246,0.5);
+    }
+    .map-rings {
+      position: absolute;
+      width: 120px; height: 120px;
+      border-radius: 50%;
+      border: 2px solid rgba(139,92,246,0.2);
+      animation: ripple 3s infinite;
+    }
+    .map-rings:nth-child(2) { width: 200px; height: 200px; animation-delay: 0.5s; }
+    .map-rings:nth-child(3) { width: 280px; height: 280px; animation-delay: 1s; }
+    @keyframes ripple {
+      0% { opacity: 0.6; transform: scale(0.8); }
+      100% { opacity: 0; transform: scale(1.2); }
+    }
+
+    .venue-info h2 { font-size: clamp(28px, 4vw, 44px); margin-bottom: 16px; }
+    .venue-info p { color: var(--muted); font-size: 16px; line-height: 1.8; margin-bottom: 32px; }
+    .venue-details { display: flex; flex-direction: column; gap: 16px; margin-bottom: 32px; }
+    .venue-detail {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 16px;
+    }
+    .venue-icon {
+      width: 40px; height: 40px;
+      border-radius: var(--radius-sm);
+      background: rgba(139,92,246,0.12);
+      display: flex; align-items: center; justify-content: center;
+      font-size: 18px;
+      flex-shrink: 0;
+    }
+    .venue-detail-text strong { display: block; font-size: 14px; font-weight: 600; }
+    .venue-detail-text span { font-size: 13px; color: var(--muted); }
+
+    /* ─── Sponsors ──────────────────────────────────────────────── */
+    #sponsors { padding: 80px 0; border-top: 1px solid var(--border); }
+    .sponsors-label { text-align: center; font-size: 13px; color: var(--muted); font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 40px; }
+    .sponsors-tier { margin-bottom: 40px; }
+    .sponsors-tier-label { font-size: 11px; color: var(--muted); text-align: center; letter-spacing: 0.1em; text-transform: uppercase; margin-bottom: 20px; }
+    .sponsors-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+    .sponsor-logo {
+      padding: 16px 28px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-family: 'Space Grotesk', sans-serif;
+      font-weight: 700;
+      color: var(--muted);
+      font-size: 18px;
+      transition: all 0.2s;
+      letter-spacing: -0.02em;
+    }
+    .sponsor-logo:hover { border-color: var(--purple); color: var(--text); }
+    .sponsor-logo.lg { font-size: 22px; padding: 18px 32px; }
+
+    /* ─── Testimonials ──────────────────────────────────────────── */
+    #testimonials { padding: 100px 0; }
+    .testimonials-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 24px;
+    }
+    @media (max-width: 900px) { .testimonials-grid { grid-template-columns: 1fr; } }
+
+    .testimonial-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      transition: all 0.3s ease;
+    }
+    .testimonial-card:hover { border-color: rgba(139,92,246,0.3); transform: translateY(-2px); }
+    .testimonial-stars { color: #fbbf24; font-size: 14px; letter-spacing: 2px; margin-bottom: 16px; }
+    .testimonial-text { font-size: 15px; color: var(--muted); line-height: 1.7; margin-bottom: 24px; font-style: italic; }
+    .testimonial-author { display: flex; align-items: center; gap: 12px; }
+    .testimonial-avatar {
+      width: 40px; height: 40px;
+      border-radius: 50%;
+      background: var(--gradient);
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 700; font-size: 14px; color: #fff;
+      font-family: 'Space Grotesk', sans-serif;
+    }
+    .testimonial-name { font-size: 14px; font-weight: 600; }
+    .testimonial-role { font-size: 12px; color: var(--muted); }
+
+    /* ─── CTA Banner ────────────────────────────────────────────── */
+    #cta { padding: 100px 0; }
+    .cta-box {
+      background: linear-gradient(135deg, rgba(139,92,246,0.15) 0%, rgba(236,72,153,0.1) 100%);
+      border: 1px solid rgba(139,92,246,0.25);
+      border-radius: 24px;
+      padding: 80px 40px;
+      text-align: center;
+      position: relative;
+      overflow: hidden;
+    }
+    .cta-box::before {
+      content: '';
+      position: absolute;
+      top: -50%; left: 50%;
+      transform: translateX(-50%);
+      width: 600px; height: 300px;
+      background: radial-gradient(ellipse, rgba(139,92,246,0.2) 0%, transparent 70%);
+    }
+    .cta-box h2 { font-size: clamp(32px, 5vw, 56px); margin-bottom: 16px; position: relative; }
+    .cta-box p { font-size: 18px; color: var(--muted); margin-bottom: 40px; position: relative; }
+    .cta-actions { display: flex; gap: 16px; justify-content: center; flex-wrap: wrap; position: relative; }
+
+    /* ─── Footer ────────────────────────────────────────────────── */
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 60px 0 32px;
+    }
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr 1fr 1fr;
+      gap: 48px;
+      margin-bottom: 48px;
+    }
+    @media (max-width: 768px) { .footer-grid { grid-template-columns: 1fr 1fr; } }
+    @media (max-width: 480px) { .footer-grid { grid-template-columns: 1fr; } }
+
+    .footer-brand p { font-size: 14px; color: var(--muted); line-height: 1.7; margin-top: 12px; max-width: 280px; }
+    .footer-social { display: flex; gap: 12px; margin-top: 20px; }
+    .social-btn {
+      width: 36px; height: 36px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      display: flex; align-items: center; justify-content: center;
+      color: var(--muted);
+      text-decoration: none;
+      font-size: 14px;
+      transition: all 0.2s;
+    }
+    .social-btn:hover { border-color: var(--purple); color: var(--purple); }
+
+    .footer-col h4 { font-size: 13px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 16px; }
+    .footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+    .footer-col a { text-decoration: none; font-size: 14px; color: var(--muted); transition: color 0.2s; }
+    .footer-col a:hover { color: var(--text); }
+
+    .footer-bottom {
+      border-top: 1px solid var(--border);
+      padding-top: 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .footer-bottom p { font-size: 13px; color: var(--muted); }
+
+    /* ─── Scroll animations ─────────────────────────────────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(30px);
+      transition: opacity 0.7s ease, transform 0.7s ease;
+    }
+    .reveal.visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ─── Nav ─────────────────────────────────────────────────── -->
+  <nav id="navbar">
+    <div class="container">
+      <div class="nav-inner">
+        <a href="#" class="nav-logo">NEX<span>US</span></a>
+        <ul class="nav-links">
+          <li><a href="#speakers">Speakers</a></li>
+          <li><a href="#agenda">Agenda</a></li>
+          <li><a href="#tickets">Tickets</a></li>
+          <li><a href="#venue">Venue</a></li>
+        </ul>
+        <div class="nav-cta">
+          <a href="#tickets" class="btn btn-primary" style="padding:10px 20px;font-size:14px">Get Tickets</a>
+        </div>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ─── Hero ─────────────────────────────────────────────────── -->
+  <section id="hero">
+    <div class="hero-bg">
+      <div class="hero-grid"></div>
+      <div class="hero-orb orb-1"></div>
+      <div class="hero-orb orb-2"></div>
+      <div class="hero-orb orb-3"></div>
+    </div>
+    <div class="container">
+      <div class="hero-content">
+        <div class="hero-badge">
+          <span class="dot"></span>
+          June 18–20, 2026 · San Francisco, CA
+        </div>
+        <h1 class="hero-title">
+          The Future of<br/>
+          <span class="gradient-text">Technology</span><br/>
+          Starts Here
+        </h1>
+        <p class="hero-subtitle">
+          Three days of groundbreaking talks, hands-on workshops, and meaningful connections with the world's most innovative minds.
+        </p>
+        <div class="hero-meta">
+          <span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            4,000+ Attendees
+          </span>
+          <span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="18" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg>
+            3 Days
+          </span>
+          <span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg>
+            60+ Speakers
+          </span>
+          <span>
+            <svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg>
+            Moscone Center
+          </span>
+        </div>
+        <div class="hero-actions">
+          <a href="#tickets" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M7 7l10 10M7 17V7h10"/></svg>
+            Register Now
+          </a>
+          <a href="#agenda" class="btn btn-outline">View Schedule</a>
+        </div>
+        <div class="countdown" id="countdown">
+          <div class="countdown-item"><span class="countdown-num" id="cd-days">00</span><span class="countdown-label">Days</span></div>
+          <div class="countdown-item"><span class="countdown-num" id="cd-hours">00</span><span class="countdown-label">Hours</span></div>
+          <div class="countdown-item"><span class="countdown-num" id="cd-mins">00</span><span class="countdown-label">Minutes</span></div>
+          <div class="countdown-item"><span class="countdown-num" id="cd-secs">00</span><span class="countdown-label">Seconds</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Stats ─────────────────────────────────────────────────── -->
+  <section id="stats">
+    <div class="container">
+      <div class="stats-grid reveal">
+        <div>
+          <div class="stat-num">4K+</div>
+          <div class="stat-label">Attendees Expected</div>
+        </div>
+        <div>
+          <div class="stat-num">60+</div>
+          <div class="stat-label">World-Class Speakers</div>
+        </div>
+        <div>
+          <div class="stat-num">80+</div>
+          <div class="stat-label">Sessions & Workshops</div>
+        </div>
+        <div>
+          <div class="stat-num">12</div>
+          <div class="stat-label">Years Running</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Speakers ─────────────────────────────────────────────── -->
+  <section id="speakers">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">Speakers</div>
+        <h2>Visionaries & Innovators</h2>
+        <p>Hear from industry leaders who are rewriting the rules of technology, design, and business.</p>
+      </div>
+      <div class="speakers-grid">
+        <!-- Row 1 -->
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#7c3aed,#db2777)">AK</div>
+          <div class="speaker-name">Aria Kim</div>
+          <div class="speaker-role">CEO & Co-founder</div>
+          <div class="speaker-company">HelixAI</div>
+        </div>
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#0891b2,#7c3aed)">MS</div>
+          <div class="speaker-name">Marcus Shaw</div>
+          <div class="speaker-role">VP of Engineering</div>
+          <div class="speaker-company">Vercel</div>
+        </div>
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#db2777,#f59e0b)">JP</div>
+          <div class="speaker-name">Julia Park</div>
+          <div class="speaker-role">Head of AI Research</div>
+          <div class="speaker-company">Anthropic</div>
+        </div>
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#059669,#0891b2)">DL</div>
+          <div class="speaker-name">David Lee</div>
+          <div class="speaker-role">Principal Designer</div>
+          <div class="speaker-company">Figma</div>
+        </div>
+        <!-- Row 2 -->
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#7c3aed,#059669)">SR</div>
+          <div class="speaker-name">Sofia Reyes</div>
+          <div class="speaker-role">CTO</div>
+          <div class="speaker-company">Stripe</div>
+        </div>
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#b45309,#db2777)">TN</div>
+          <div class="speaker-name">Theo Nakamura</div>
+          <div class="speaker-role">Open Source Lead</div>
+          <div class="speaker-company">GitHub</div>
+        </div>
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#0891b2,#059669)">EM</div>
+          <div class="speaker-name">Elena Mosby</div>
+          <div class="speaker-role">Security Architect</div>
+          <div class="speaker-company">Cloudflare</div>
+        </div>
+        <div class="speaker-card reveal">
+          <div class="speaker-avatar" style="background:linear-gradient(135deg,#7c3aed,#f59e0b)">RJ</div>
+          <div class="speaker-name">Ryan Johnson</div>
+          <div class="speaker-role">Product Director</div>
+          <div class="speaker-company">Linear</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Agenda ─────────────────────────────────────────────────── -->
+  <section id="agenda">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">Schedule</div>
+        <h2>Three Days of Inspiration</h2>
+        <p>Packed with keynotes, workshops, panels, and networking opportunities across every track.</p>
+      </div>
+      <div class="agenda-tabs">
+        <button class="agenda-tab active" data-day="1">Day 1 — June 18</button>
+        <button class="agenda-tab" data-day="2">Day 2 — June 19</button>
+        <button class="agenda-tab" data-day="3">Day 3 — June 20</button>
+      </div>
+
+      <div class="agenda-day active" id="day-1">
+        <div class="agenda-item reveal"><div class="agenda-time">9:00 AM</div><div class="agenda-session"><span class="agenda-session-tag tag-break">Registration</span><div class="agenda-session-title">Doors Open & Welcome Coffee</div><div class="agenda-session-speaker">Lobby & Exhibition Hall</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">10:00 AM</div><div class="agenda-session"><span class="agenda-session-tag tag-keynote">Keynote</span><div class="agenda-session-title">The Next Decade of the Internet</div><div class="agenda-session-speaker">Aria Kim · CEO, HelixAI</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">11:30 AM</div><div class="agenda-session"><span class="agenda-session-tag tag-keynote">Keynote</span><div class="agenda-session-title">AI That Actually Works in Production</div><div class="agenda-session-speaker">Julia Park · Head of AI Research, Anthropic</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">1:00 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-break">Lunch</span><div class="agenda-session-title">Catered Lunch & Networking</div><div class="agenda-session-speaker">Main Hall</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">2:30 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-workshop">Workshop</span><div class="agenda-session-title">Building Edge-First Applications</div><div class="agenda-session-speaker">Marcus Shaw · VP Engineering, Vercel</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">4:00 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-panel">Panel</span><div class="agenda-session-title">The Future of Design Systems at Scale</div><div class="agenda-session-speaker">David Lee · Elena Mosby · Ryan Johnson</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">6:30 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-break">Social</span><div class="agenda-session-title">Opening Night Mixer & Rooftop Reception</div><div class="agenda-session-speaker">Venue Rooftop</div></div></div>
+      </div>
+
+      <div class="agenda-day" id="day-2">
+        <div class="agenda-item reveal"><div class="agenda-time">9:30 AM</div><div class="agenda-session"><span class="agenda-session-tag tag-keynote">Keynote</span><div class="agenda-session-title">Reinventing Payments for the AI Era</div><div class="agenda-session-speaker">Sofia Reyes · CTO, Stripe</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">11:00 AM</div><div class="agenda-session"><span class="agenda-session-tag tag-workshop">Workshop</span><div class="agenda-session-title">Zero Trust Security in Modern Infrastructure</div><div class="agenda-session-speaker">Elena Mosby · Security Architect, Cloudflare</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">1:00 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-break">Lunch</span><div class="agenda-session-title">Roundtable Lunches by Track</div><div class="agenda-session-speaker">Various Rooms</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">2:30 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-workshop">Workshop</span><div class="agenda-session-title">Open Source in 2026: Sustainability & Scale</div><div class="agenda-session-speaker">Theo Nakamura · Open Source Lead, GitHub</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">4:00 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-panel">Panel</span><div class="agenda-session-title">From Prototype to Billion Users</div><div class="agenda-session-speaker">Aria Kim · Marcus Shaw · Sofia Reyes</div></div></div>
+      </div>
+
+      <div class="agenda-day" id="day-3">
+        <div class="agenda-item reveal"><div class="agenda-time">9:30 AM</div><div class="agenda-session"><span class="agenda-session-tag tag-workshop">Workshop</span><div class="agenda-session-title">Ship Faster: The Product-Led Engineering Playbook</div><div class="agenda-session-speaker">Ryan Johnson · Product Director, Linear</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">11:00 AM</div><div class="agenda-session"><span class="agenda-session-tag tag-panel">Panel</span><div class="agenda-session-title">Design + Code: Bridging the Gap</div><div class="agenda-session-speaker">David Lee · Julia Park · Theo Nakamura</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">1:00 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-break">Lunch</span><div class="agenda-session-title">Closing Lunch & Demo Fair</div><div class="agenda-session-speaker">Exhibition Hall</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">2:30 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-keynote">Keynote</span><div class="agenda-session-title">Closing Keynote: What Comes Next</div><div class="agenda-session-speaker">Aria Kim · HelixAI</div></div></div>
+        <div class="agenda-item reveal"><div class="agenda-time">4:00 PM</div><div class="agenda-session"><span class="agenda-session-tag tag-break">Closing</span><div class="agenda-session-title">Farewell Drinks & Award Ceremony</div><div class="agenda-session-speaker">Main Stage</div></div></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Tickets ───────────────────────────────────────────────── -->
+  <section id="tickets">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">Tickets</div>
+        <h2>Choose Your Experience</h2>
+        <p>Early bird pricing available until April 1st. Secure your spot before it sells out.</p>
+      </div>
+      <div class="tickets-grid">
+        <!-- General -->
+        <div class="ticket-card reveal">
+          <div class="ticket-name">General</div>
+          <div class="ticket-price"><sup>$</sup>299</div>
+          <div class="ticket-period">per person</div>
+          <ul class="ticket-features">
+            <li class="included"><span class="check">✓</span> All keynote sessions</li>
+            <li class="included"><span class="check">✓</span> Exhibition hall access</li>
+            <li class="included"><span class="check">✓</span> Catered lunches</li>
+            <li class="included"><span class="check">✓</span> Digital recordings</li>
+            <li><span class="cross">✗</span> Workshop access</li>
+            <li><span class="cross">✗</span> VIP networking events</li>
+            <li><span class="cross">✗</span> Speaker meet & greets</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="width:100%;justify-content:center">Get General Pass</a>
+        </div>
+        <!-- Pro (featured) -->
+        <div class="ticket-card featured reveal">
+          <div class="ticket-name">Professional</div>
+          <div class="ticket-price"><sup>$</sup>599</div>
+          <div class="ticket-period">per person</div>
+          <ul class="ticket-features">
+            <li class="included"><span class="check">✓</span> All keynote sessions</li>
+            <li class="included"><span class="check">✓</span> Exhibition hall access</li>
+            <li class="included"><span class="check">✓</span> Catered lunches</li>
+            <li class="included"><span class="check">✓</span> Digital recordings</li>
+            <li class="included"><span class="check">✓</span> Workshop access</li>
+            <li class="included"><span class="check">✓</span> VIP networking events</li>
+            <li><span class="cross">✗</span> Speaker meet & greets</li>
+          </ul>
+          <a href="#" class="btn btn-primary" style="width:100%;justify-content:center">Get Pro Pass</a>
+        </div>
+        <!-- VIP -->
+        <div class="ticket-card reveal">
+          <div class="ticket-name">VIP</div>
+          <div class="ticket-price"><sup>$</sup>1,299</div>
+          <div class="ticket-period">per person</div>
+          <ul class="ticket-features">
+            <li class="included"><span class="check">✓</span> All keynote sessions</li>
+            <li class="included"><span class="check">✓</span> Exhibition hall access</li>
+            <li class="included"><span class="check">✓</span> Catered lunches</li>
+            <li class="included"><span class="check">✓</span> Digital recordings</li>
+            <li class="included"><span class="check">✓</span> Workshop access</li>
+            <li class="included"><span class="check">✓</span> VIP networking events</li>
+            <li class="included"><span class="check">✓</span> Speaker meet & greets</li>
+          </ul>
+          <a href="#" class="btn btn-outline" style="width:100%;justify-content:center">Get VIP Pass</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Venue ─────────────────────────────────────────────────── -->
+  <section id="venue">
+    <div class="container">
+      <div class="venue-grid">
+        <div class="venue-map">
+          <div class="map-placeholder">
+            <div class="map-rings"></div>
+            <div class="map-rings"></div>
+            <div class="map-rings"></div>
+            <div class="map-pin"></div>
+            <p style="color:var(--muted);font-size:13px;margin-top:20px;position:relative;z-index:1">Moscone Center, San Francisco</p>
+          </div>
+        </div>
+        <div class="venue-info reveal">
+          <div class="tag">Venue</div>
+          <h2 style="margin-top:16px">Moscone Center,<br/>San Francisco</h2>
+          <p>Located in the heart of downtown San Francisco, the iconic Moscone Center has hosted the world's greatest technology events for over three decades. With 700,000 sq ft of flexible event space, it's the perfect stage for NEXUS 2026.</p>
+          <div class="venue-details">
+            <div class="venue-detail">
+              <div class="venue-icon">📍</div>
+              <div class="venue-detail-text">
+                <strong>Address</strong>
+                <span>747 Howard St, San Francisco, CA 94103</span>
+              </div>
+            </div>
+            <div class="venue-detail">
+              <div class="venue-icon">✈️</div>
+              <div class="venue-detail-text">
+                <strong>Getting There</strong>
+                <span>30 min from SFO · BART Powell St. station nearby</span>
+              </div>
+            </div>
+            <div class="venue-detail">
+              <div class="venue-icon">🏨</div>
+              <div class="venue-detail-text">
+                <strong>Partner Hotels</strong>
+                <span>Discounted rates at Marriott Marquis & Hilton Union Square</span>
+              </div>
+            </div>
+          </div>
+          <a href="#" class="btn btn-outline">View Hotel Deals</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Sponsors ──────────────────────────────────────────────── -->
+  <section id="sponsors">
+    <div class="container">
+      <p class="sponsors-label">Trusted by the world's leading technology companies</p>
+      <div class="sponsors-tier">
+        <p class="sponsors-tier-label">Platinum Sponsors</p>
+        <div class="sponsors-row">
+          <div class="sponsor-logo lg">Vercel</div>
+          <div class="sponsor-logo lg">Stripe</div>
+          <div class="sponsor-logo lg">Cloudflare</div>
+        </div>
+      </div>
+      <div class="sponsors-tier">
+        <p class="sponsors-tier-label">Gold Sponsors</p>
+        <div class="sponsors-row">
+          <div class="sponsor-logo">GitHub</div>
+          <div class="sponsor-logo">Anthropic</div>
+          <div class="sponsor-logo">Linear</div>
+          <div class="sponsor-logo">Figma</div>
+        </div>
+      </div>
+      <div class="sponsors-tier">
+        <p class="sponsors-tier-label">Silver Sponsors</p>
+        <div class="sponsors-row">
+          <div class="sponsor-logo" style="font-size:14px">Supabase</div>
+          <div class="sponsor-logo" style="font-size:14px">PlanetScale</div>
+          <div class="sponsor-logo" style="font-size:14px">Railway</div>
+          <div class="sponsor-logo" style="font-size:14px">Render</div>
+          <div class="sponsor-logo" style="font-size:14px">Resend</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Testimonials ──────────────────────────────────────────── -->
+  <section id="testimonials">
+    <div class="container">
+      <div class="section-header reveal">
+        <div class="tag">Testimonials</div>
+        <h2>What Attendees Say</h2>
+        <p>Over 12 years of building the world's most impactful technology gathering.</p>
+      </div>
+      <div class="testimonials-grid">
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"NEXUS completely changed how I think about building products. The connections I made on day one led directly to our Series A six months later."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar">CW</div>
+            <div>
+              <div class="testimonial-name">Chris Walker</div>
+              <div class="testimonial-role">Founder, Patchwork Labs</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"The quality of speakers and workshops is unmatched. I left with a notebook full of ideas I actually shipped. Highly recommend the Pro pass."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#0891b2,#7c3aed)">NP</div>
+            <div>
+              <div class="testimonial-name">Nina Patel</div>
+              <div class="testimonial-role">Staff Engineer, Shopify</div>
+            </div>
+          </div>
+        </div>
+        <div class="testimonial-card reveal">
+          <div class="testimonial-stars">★★★★★</div>
+          <p class="testimonial-text">"Best conference I've been to in a decade. The venue, the curation, the vibe — everything is executed with an obsessive attention to detail."</p>
+          <div class="testimonial-author">
+            <div class="testimonial-avatar" style="background:linear-gradient(135deg,#db2777,#f59e0b)">MB</div>
+            <div>
+              <div class="testimonial-name">Mia Brennan</div>
+              <div class="testimonial-role">Design Lead, Notion</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── CTA ───────────────────────────────────────────────────── -->
+  <section id="cta">
+    <div class="container">
+      <div class="cta-box reveal">
+        <h2>Ready to <span class="gradient-text">shape the future?</span></h2>
+        <p>Join 4,000+ builders, designers, and founders at NEXUS 2026.</p>
+        <div class="cta-actions">
+          <a href="#tickets" class="btn btn-primary">
+            <svg width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.5" viewBox="0 0 24 24"><path d="M7 7l10 10M7 17V7h10"/></svg>
+            Secure Your Spot
+          </a>
+          <a href="#speakers" class="btn btn-outline">Meet the Speakers</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ─── Footer ────────────────────────────────────────────────── -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="nav-logo">NEX<span>US</span></a>
+          <p>The world's premier technology conference, bringing together innovators and builders to shape what comes next.</p>
+          <div class="footer-social">
+            <a href="#" class="social-btn">𝕏</a>
+            <a href="#" class="social-btn">in</a>
+            <a href="#" class="social-btn">ig</a>
+            <a href="#" class="social-btn">yt</a>
+          </div>
+        </div>
+        <div class="footer-col">
+          <h4>Event</h4>
+          <ul>
+            <li><a href="#speakers">Speakers</a></li>
+            <li><a href="#agenda">Schedule</a></li>
+            <li><a href="#tickets">Tickets</a></li>
+            <li><a href="#venue">Venue</a></li>
+            <li><a href="#sponsors">Sponsors</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Company</h4>
+          <ul>
+            <li><a href="#">About</a></li>
+            <li><a href="#">Press Kit</a></li>
+            <li><a href="#">Sponsorship</a></li>
+            <li><a href="#">Past Events</a></li>
+            <li><a href="#">Blog</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Support</h4>
+          <ul>
+            <li><a href="#">FAQ</a></li>
+            <li><a href="#">Contact</a></li>
+            <li><a href="#">Accessibility</a></li>
+            <li><a href="#">Code of Conduct</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <p>© 2026 NEXUS Conference. All rights reserved.</p>
+        <p>Made with care in San Francisco.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ─── Scripts ───────────────────────────────────────────────── -->
+  <script>
+    // ── Countdown Timer ──────────────────────────────────────────
+    const eventDate = new Date('2026-06-18T09:00:00');
+    function updateCountdown() {
+      const now = new Date();
+      const diff = eventDate - now;
+      if (diff <= 0) {
+        document.getElementById('cd-days').textContent = '00';
+        document.getElementById('cd-hours').textContent = '00';
+        document.getElementById('cd-mins').textContent = '00';
+        document.getElementById('cd-secs').textContent = '00';
+        return;
+      }
+      const days  = Math.floor(diff / (1000 * 60 * 60 * 24));
+      const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+      const mins  = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+      const secs  = Math.floor((diff % (1000 * 60)) / 1000);
+      document.getElementById('cd-days').textContent  = String(days).padStart(2, '0');
+      document.getElementById('cd-hours').textContent = String(hours).padStart(2, '0');
+      document.getElementById('cd-mins').textContent  = String(mins).padStart(2, '0');
+      document.getElementById('cd-secs').textContent  = String(secs).padStart(2, '0');
+    }
+    updateCountdown();
+    setInterval(updateCountdown, 1000);
+
+    // ── Navbar scroll ────────────────────────────────────────────
+    window.addEventListener('scroll', () => {
+      document.getElementById('navbar').classList.toggle('scrolled', window.scrollY > 40);
+    });
+
+    // ── Agenda tabs ──────────────────────────────────────────────
+    document.querySelectorAll('.agenda-tab').forEach(tab => {
+      tab.addEventListener('click', () => {
+        document.querySelectorAll('.agenda-tab').forEach(t => t.classList.remove('active'));
+        document.querySelectorAll('.agenda-day').forEach(d => d.classList.remove('active'));
+        tab.classList.add('active');
+        document.getElementById('day-' + tab.dataset.day).classList.add('active');
+      });
+    });
+
+    // ── Scroll reveal ────────────────────────────────────────────
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+    document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+  </script>
+</body>
+</html>
